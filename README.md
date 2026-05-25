@@ -60,6 +60,22 @@ Untuk membuat caption dan prompt gambar yang jauh lebih pintar, tidak terbatas t
     - Atau buat berkas `.env` di folder proyek dengan isi `GEMINI_API_KEY=isi_kunci_api_di_sini`.
 3.  Jalankan kembali skrip `generate_content.py`. Skrip akan otomatis mendeteksi kunci tersebut dari environment variable atau berkas `.env`, lalu beralih ke mode **Gemini AI Online** jika berhasil.
 
+### 🚀 Langkah 2.5: Deploy ke Railway (Rekomendasi)
+
+Jika kamu ingin deploy backend Flask ini ke publik, Railway adalah pilihan termudah karena mendukung Python secara langsung.
+
+1.  Pastikan project kamu sudah memiliki:
+    - `requirements.txt`
+    - `Procfile` dengan `web: gunicorn server:app`
+    - `runtime.txt` dengan versi Python
+
+2.  Daftar atau login ke [Railway](https://railway.app/).
+3.  Buat project baru dan hubungkan repository GitHub kamu.
+4.  Atur environment variable `GEMINI_API_KEY` di Railway Secrets.
+5.  Deploy, dan Railway akan menjalankan Flask app kamu secara otomatis.
+
+> Jangan upload file `.env` ke GitHub. Simpan kunci API hanya di Railway Secrets atau pada mesin lokal kamu.
+
 ### 🎨 Langkah 3: Produksi Gambar & Video Lip-Sync Pertama Anda
 
 Gunakan draf prompt visual bahasa Inggris yang dihasilkan oleh dasbor web/skrip Python untuk memproduksi aset media:
