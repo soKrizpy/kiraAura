@@ -17,6 +17,26 @@ app = Flask(__name__, static_folder='.')
 CORS(app)  # Enable CORS for local testing
 
 PERSONA_PATH = os.path.join(os.path.dirname(__file__), 'scripts', 'persona.json')
+ENV_PATH = os.path.join(os.path.dirname(__file__), '.env')
+
+# Helper: Load .env file if environment variable is not already set
+def load_env_file(path=ENV_PATH):
+    env = {}
+    if not os.path.exists(path):
+        return env
+    with open(path, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, value = line.split('=', 1)
+            env[key.strip()] = value.strip().strip('"').strip("'")
+    return env
+
+_dotenv = load_env_file()
+
+def get_gemini_api_key():
+    return os.environ.get("GEMINI_API_KEY") or _dotenv.get("GEMINI_API_KEY")
 
 # Helper: Load Persona
 def load_persona():
@@ -182,7 +202,7 @@ def generate_content():
         topic = req_data.get('topic', 'Aesthetic Workspace Setup')
         
         persona = load_persona()
-        api_key = os.environ.get("AIzaSyCqnv72xT62gUULJ1mEz-Mlq6_WYPJGl8A")
+        api_key = os.environ.get("GEMINI_API_KEY")
         
         if api_key:
             try:
@@ -242,7 +262,7 @@ def chat_simulator():
             return jsonify({"error": "Pesan kosong"}), 400
             
         persona = load_persona()
-        api_key = os.environ.get("GEMINI_API_KEY")
+        api_key = get_gemini_api_key()
         
         if api_key:
             try:

@@ -12,10 +12,32 @@ if sys.platform.startswith('win'):
         pass
 
 # Load Persona
+PERSONA_PATH = os.path.join(os.path.dirname(__file__), 'persona.json')
+ENV_PATH = os.path.join(os.path.dirname(__file__), '..', '.env')
+
+# Helper: Load .env file if environment variable is not already set
+def load_env_file(path=ENV_PATH):
+    env = {}
+    if not os.path.exists(path):
+        return env
+    with open(path, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, value = line.split('=', 1)
+            env[key.strip()] = value.strip().strip('"').strip("'")
+    return env
+
+_dotenv = load_env_file()
+
+def get_gemini_api_key():
+    return os.getenv("GEMINI_API_KEY") or _dotenv.get("GEMINI_API_KEY")
+
+
 def load_persona():
-    persona_path = os.path.join(os.path.dirname(__file__), 'persona.json')
     try:
-        with open(persona_path, 'r', encoding='utf-8') as f:
+        with open(PERSONA_PATH, 'r', encoding='utf-8') as f:
             return json.load(f)
     except FileNotFoundError:
         # Fallback default
@@ -109,7 +131,7 @@ def main():
         topic = " ".join(sys.argv[1:])
         
     persona = load_persona()
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = get_gemini_api_key()
     
     if api_key:
         result = generate_online_content(persona, topic, api_key)
