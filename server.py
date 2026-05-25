@@ -310,9 +310,11 @@ def chat_simulator():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
-    print("=========================================================================")
+    port = int(os.environ.get('PORT', 5000))
+    debug_mode = os.environ.get('DEBUG', 'false').lower() == 'true'
+    print("========================================================================= ")
     print("  AURA Studio Server is launching...")
-    print("  URL: http://localhost:5000")
+    print(f"  URL: http://0.0.0.0:{port}")
     print("  To unlock full Gemini AI power, set GEMINI_API_KEY environment variable.")
-    print("=========================================================================")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    print("========================================================================= ")
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)
