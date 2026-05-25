@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kira — AI Influencer | Tech & Aesthetic Lifestyle</title>
+  <meta name="description" content="Kira adalah AI Influencer yang memadukan dunia teknologi dan estetika gaya hidup minimalis. Chat langsung, lihat konten terbaru, dan ikuti perjalanannya!" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       ANIMATED BACKGROUND PARTICLES
+  ======================================================= -->
+  <div class="bg-particles" id="bg-particles"></div>
+
+  <!-- ======================================================
+       NAVIGATION
+  ======================================================= -->
+  <nav class="nav-bar" id="main-nav">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      AURA Studio
+    </a>
+    <div class="nav-actions">
+      <a href="https://instagram.com" target="_blank" class="nav-btn primary" id="nav-follow-btn">
+        <i class="fa-brands fa-instagram"></i> Follow Kira
+      </a>
+    </div>
+  </nav>
+
+  <!-- ======================================================
+       HERO SECTION
+  ======================================================= -->
+  <section class="hero-section" id="hero">
+
+    <!-- Avatar Column -->
+    <div class="hero-avatar-col">
+      <div class="avatar-frame">
+        <div class="avatar-ring-outer"></div>
+        <div class="avatar-ring-inner"></div>
+        <div class="avatar-glow"></div>
+        <img
+          src="kira_avatar.png"
+          alt="Kira — AI Influencer"
+          class="avatar-img"
+          id="main-avatar"
+          onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&auto=format&fit=crop'"
+        />
+        <div class="online-badge">
+          <div class="online-dot"></div>
+          Online sekarang
+        </div>
+      </div>
+
+      <!-- Story Circles -->
+      <div class="story-circles">
+        <div class="story-circle" title="Story: My Setup">
+          <div class="story-circle-inner">☕</div>
+        </div>
+        <div class="story-circle cyan" title="Story: Tech Review">
+          <div class="story-circle-inner">💻</div>
+        </div>
+        <div class="story-circle" title="Story: Daily Outfit">
+          <div class="story-circle-inner">✨</div>
+        </div>
+        <div class="story-circle cyan" title="Story: Weekend Vibes">
+          <div class="story-circle-inner">🌿</div>
+        </div>
+      </div>
+
+      <!-- Floating Decorative Cards -->
+      <div class="float-card card-1">
+        <div class="float-icon">✨</div>
+        <div class="float-label">Top Creator</div>
+        <div class="float-sub">Tech & Aesthetic</div>
+      </div>
+      <div class="float-card card-2">
+        <div class="float-icon">📸</div>
+        <div class="float-label" id="float-posts-count">89 Posts</div>
+        <div class="float-sub">This month</div>
+      </div>
+      <div class="float-card card-3">
+        <div class="float-icon">🔥</div>
+        <div class="float-label">Trending</div>
+        <div class="float-sub">#AestheticTech</div>
+      </div>
+    </div>
+
+    <!-- Info Column -->
+    <div class="hero-info-col">
+      <div class="hero-handle">
+        <i class="fa-solid fa-at"></i>
+        <span id="hero-handle-text">kira.aura</span>
+        <i class="fa-solid fa-circle-check" style="color: #8b5cf6; font-size: 0.85rem;"></i>
+      </div>
+
+      <h1 class="hero-name" id="hero-name">Kira</h1>
+
+      <p class="hero-tagline" id="hero-tagline">
+        Mahasiswi DKV yang terobsesi dengan setup minimalis, gadget estetik, dan kopi susu gula aren ☕ — memadukan seni dan teknologi dalam setiap postingan. ✨
+      </p>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-followers">0</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-posts">0</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-engagement">0%</span>
+          <span class="stat-label">Engagement</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-collab">12+</span>
+          <span class="stat-label">Brand Deals</span>
+        </div>
+      </div>
+
+      <!-- Niche Tags -->
+      <div class="niche-tags" id="niche-tags">
+        <span class="niche-tag purple"><i class="fa-solid fa-microchip"></i> Tech</span>
+        <span class="niche-tag pink"><i class="fa-solid fa-sparkles"></i> Aesthetic</span>
+        <span class="niche-tag cyan"><i class="fa-solid fa-mug-hot"></i> Lifestyle</span>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta">
+        <button class="btn-cta primary" id="cta-chat">
+          <i class="fa-solid fa-comment-dots"></i>
+          Kirim Pesan ke Kira
+        </button>
+        <button class="btn-cta secondary" id="cta-feed">
+          <i class="fa-solid fa-images"></i>
+          Lihat Konten
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Hint -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       CONTENT FEED SECTION
+  ======================================================= -->
+  <div class="section-wrapper" id="feed-section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fa-solid fa-images" style="color:white"></i></div>
+        Feed Konten
+      </h2>
+      <span style="font-size: 0.82rem; color: var(--text-muted);">
+        Powered by <span style="color: var(--accent-purple); font-weight: 700;">Gemini AI</span>
+      </span>
+    </div>
+    <div class="section-divider"></div>
+
+    <!-- Feed Grid (3x3) -->
+    <div class="feed-grid" id="feed-grid">
+      <!-- Slots will be populated by JS -->
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       ABOUT / BIO SECTION
+  ======================================================= -->
+  <div class="section-wrapper">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="title-icon"><i class="fa-solid fa-user-astronaut" style="color:white; font-size:0.85rem;"></i></div>
+        Tentang Kira
+      </h2>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="bio-grid">
+      <div class="bio-card">
+        <div class="bio-card-icon">☕</div>
+        <div class="bio-card-title">Latar Belakang</div>
+        <div class="bio-card-text" id="bio-backstory">
+          Seorang mahasiswi desain komunikasi visual yang terobsesi dengan setup meja minimalis, gadget estetik, dan kopi susu gula aren. Selalu mencari harmoni antara seni dan teknologi.
+        </div>
+      </div>
+      <div class="bio-card">
+        <div class="bio-card-icon">🎨</div>
+        <div class="bio-card-title">Gaya & Style</div>
+        <div class="bio-card-text" id="bio-style">
+          Casual Streetwear yang berpadu dengan estetika tech minimalis. Percaya bahwa tampil simpel bukan berarti membosankan — justru keindahan ada dalam detail kecil yang thoughtful.
+        </div>
+      </div>
+      <div class="bio-card">
+        <div class="bio-card-icon">💻</div>
+        <div class="bio-card-title">Niche Konten</div>
+        <div class="bio-card-text" id="bio-niche">
+          Tech & Aesthetic Lifestyle — review gadget, tour setup meja, outfit of the day dengan sentuhan techy, dan rekomendasi spot kopi estetik di Bandung.
+        </div>
+      </div>
+      <div class="bio-card">
+        <div class="bio-card-icon">📍</div>
+        <div class="bio-card-title">Lokasi & Komunitas</div>
+        <div class="bio-card-text" id="bio-location">
+          Berbasis di Bandung, Indonesia. Aktif di komunitas desainer muda, tech enthusiast, dan aesthetic lifestyle creators. Terbuka untuk kolaborasi brand & sponsored content.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       FOOTER
+  ======================================================= -->
+  <footer class="profile-footer">
+    <p>Dibuat dengan ❤️ menggunakan <span>AURA Studio</span> · Powered by Gemini AI</p>
+    <p style="margin-top: 6px;">
+      <a href="index.html" style="color: var(--accent-purple); text-decoration: none; font-weight: 600;">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Creator Studio
+      </a>
+    </p>
+  </footer>
+
+  <!-- ======================================================
+       FLOATING CHAT WIDGET
+  ======================================================= -->
+  <button class="chat-widget-trigger" id="chat-widget-trigger">
+    <img src="kira_avatar.png" alt="Kira"
+      class="trigger-avatar"
+      onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=100&auto=format&fit=crop'"
+    />
+    <div class="notif-dot"></div>
+    <span id="trigger-name">Chat dengan Kira</span>
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+
+  <div class="chat-panel" id="chat-panel">
+    <div class="chat-panel-header">
+      <img src="kira_avatar.png" alt="Kira" class="chat-panel-avatar"
+        onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=100&auto=format&fit=crop'">
+      <div class="chat-panel-info">
+        <div class="chat-panel-name" id="chat-panel-name">Kira</div>
+        <div class="chat-panel-status">
+          <div class="online-dot"></div>
+          Aktif sekarang
+        </div>
+      </div>
+      <button class="chat-panel-close" id="chat-panel-close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <!-- Welcome message injected by JS -->
+    </div>
+
+    <div class="chat-input-row">
+      <input
+        type="text"
+        class="chat-input-field"
+        id="chat-input-field"
+        placeholder="Kirim pesan ke Kira..."
+      />
+      <button class="chat-send-btn" id="chat-send-btn">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Script -->
+  <script src="profile.js"></script>
+</body>
+</html>

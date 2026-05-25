@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Influencer Creator Studio - Premium Dashboard</title>
+    <meta name="description" content="Kelola, buat ide konten, dan simulasikan kepribadian AI Influencer Anda secara gratis dengan teknologi web interaktif modern.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header id="studio-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h1>AURA<span>Studio</span></h1>
+            </div>
+            <div class="header-actions">
+                <div class="status-indicator">
+                    <span class="status-dot animate-pulse"></span>
+                    <span class="status-text">Studio Core Active</span>
+                </div>
+                <a href="profile.html" class="btn btn-profile-link" target="_blank" title="Lihat tampilan publik AI Influencer">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <span>Lihat Profil Publik</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.7rem; opacity:0.7;"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Profile Banner -->
+        <div class="profile-banner" id="profile-banner">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Karakter Kira sudah siap tampil! <a href="profile.html" target="_blank">Lihat Halaman Profil Publik &rarr;</a></span>
+            <button onclick="this.parentElement.style.display='none'" style="background:none;border:none;color:inherit;cursor:pointer;padding:0 4px;opacity:0.6;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- DASHBOARD GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: PERSONA HUB -->
+            <section class="dashboard-card glass-panel" id="persona-hub-section">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-id-card text-gradient"></i> Persona Hub</h2>
+                    <p class="subtitle">Desain identitas & personalitas AI Influencer Anda</p>
+                </div>
+                
+                <!-- INFLUENCER AVATAR CARD -->
+                <div class="avatar-preview-card">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-image-container">
+                        <img id="influencer-avatar" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop" alt="Virtual Avatar Preview">
+                        <div class="avatar-badge">AI Model Active</div>
+                    </div>
+                    <div class="avatar-details">
+                        <h3 id="display-name">Kira</h3>
+                        <p id="display-niche"><i class="fa-solid fa-hashtag"></i> Tech & Aesthetic Lifestyle</p>
+                        <div class="meta-tags">
+                            <span class="meta-tag" id="display-age">21 y.o</span>
+                            <span class="meta-tag" id="display-location"><i class="fa-solid fa-location-dot"></i> Bandung, ID</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EDIT FORM -->
+                <form id="persona-form" class="studio-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input-name">Nama Karakter</label>
+                            <input type="text" id="input-name" value="Kira" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-age">Umur</label>
+                            <input type="number" id="input-age" value="21" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-location">Lokasi Domisili</label>
+                        <input type="text" id="input-location" value="Bandung, Indonesia" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-niche">Niche / Bidang Fokus</label>
+                        <input type="text" id="input-niche" value="Tech & Aesthetic Lifestyle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-style">Gaya Pakaian (Fashion Style)</label>
+                        <input type="text" id="input-style" value="Casual Streetwear & Minimalist Tech" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-backstory">Biografi / Kisah Latar Belakang</label>
+                        <textarea id="input-backstory" rows="3" required>Seorang mahasiswi desain komunikasi visual yang terobsesi dengan setup meja minimalis, gadget estetik, dan kopi susu gula aren. Selalu mencari harmoni antara seni dan teknologi.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-talking-style">Gaya Bicara (Conversational Tone)</label>
+                        <textarea id="input-talking-style" rows="2" required>Santai, bersahabat, menggunakan campuran bahasa Indonesia-Inggris (anak Jaksel/Bandung dikit), dan sering menyisipkan emoji estetik seperti ✨, ☕, 💻, 🌿.</textarea>
+                    </div>
+
+                    <button type="submit" id="btn-save-persona" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Persona
+                    </button>
+                </form>
+            </section>
+
+            <!-- MIDDLE PANEL: LIVE CHAT SIMULATOR -->
+            <section class="dashboard-card glass-panel flex-column" id="chat-simulator-section">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-comments text-gradient"></i> Persona Chat Lab</h2>
+                    <p class="subtitle">Uji kepribadian & gaya bicara karakter Anda secara langsung</p>
+                </div>
+
+                <!-- CHAT INTERFACE -->
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages-area">
+                        <!-- Message System -->
+                        <div class="message system-message">
+                            <span class="system-tag"><i class="fa-solid fa-robot"></i> System</span>
+                            <p>Sesi simulasi dimulai. Kira terhubung dengan gaya bicara sesuai parameter Persona Hub Anda.</p>
+                        </div>
+                        <!-- Message AI -->
+                        <div class="message incoming">
+                            <div class="chat-avatar">K</div>
+                            <div class="message-bubble">
+                                <span class="sender-name">Kira</span>
+                                <p>Hey there! ✨ Makasih ya udah mampir ke studio aku. Ada ide konten seru apa nih yang mau kita garap bareng hari ini? ☕💻</p>
+                                <span class="time-stamp">15:10</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input-field" placeholder="Ketik pesan untuk menguji respon AI..." autocomplete="off">
+                        <button id="btn-send-message" class="btn btn-icon btn-gradient">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: CREATIVE LAB & PLANNER -->
+            <section class="dashboard-card glass-panel" id="creative-lab-section">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-laptop-code text-gradient"></i> Creative Workshop</h2>
+                    <p class="subtitle">Generasi konten instan & prompt untuk Leonardo/Midjourney</p>
+                </div>
+
+                <!-- CONTENT GENERATOR FORM -->
+                <div class="creative-generator">
+                    <div class="form-group">
+                        <label for="input-topic">Topik atau Produk Konten</label>
+                        <div class="input-with-button">
+                            <input type="text" id="input-topic" placeholder="Contoh: Ulasan Mechanical Keyboard Estetik..." value="Review Keyboard Estetik">
+                            <button id="btn-generate-content" class="btn btn-secondary">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Buat Post
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- GENERATION RESULT PANELS -->
+                    <div class="result-accordion">
+                        
+                        <!-- TAB 1: SOCIAL MEDIA POST -->
+                        <div class="accordion-item active">
+                            <div class="accordion-header" id="header-caption">
+                                <span><i class="fa-solid fa-hashtag text-pink"></i> Salinan Caption Postingan</span>
+                                <button class="btn-copy" data-target="result-caption" title="Salin Teks"><i class="fa-solid fa-copy"></i></button>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="code-block-display" id="result-caption">
+                                    Another day, another hustle ✨ Hari ini aku lagi nyobain Review Keyboard Estetik dan jujur langsung jatuh cinta! Suara clicky-nya beneran memuaskan banget, bikin nambah semangat buat nemenin produktivitas nulis seharian. Menurut kalian gimana? Let me know in the comments! ☕💻 #AestheticTech #KiraJournal
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: IMAGE GENERATION PROMPT -->
+                        <div class="accordion-item active">
+                            <div class="accordion-header" id="header-prompt">
+                                <span><i class="fa-solid fa-image text-cyan"></i> Prompt Foto (Leonardo.ai / Midjourney)</span>
+                                <button class="btn-copy" data-target="result-prompt" title="Salin Prompt"><i class="fa-solid fa-copy"></i></button>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="code-block-display highlight" id="result-prompt">
+                                    A hyper-realistic photography of Kira, a 21 years old Indonesian female influencer with Casual Streetwear & Minimalist Tech, in a modern aesthetic minimalist café in Bandung, Indonesia. She is interacting with Review Keyboard Estetik. Soft natural lighting, shallow depth of field, high-end commercial tech aesthetic, shot on 85mm lens, f/1.8, 8k resolution, detailed skin texture.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div style="display:flex; justify-content: flex-end; margin-top: 15px; margin-bottom: 10px;">
+                            <button id="btn-add-to-feed" class="btn btn-primary btn-glow" style="font-size: 0.85rem; padding: 8px 16px;">
+                                <i class="fa-solid fa-plus"></i> Tambah ke Planner
+                            </button>
+                        </div>
+
+                        <!-- GENERATION METADATA -->
+                        <div class="generator-meta" id="generator-meta-badge">
+                            <i class="fa-solid fa-bolt"></i> Dibuat menggunakan: <strong id="generator-mode-text">Offline Template Engine</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSTAGRAM/TIKTOK FEED PLANNER -->
+                <div class="feed-planner-wrapper">
+                    <h3><i class="fa-solid fa-table-cells"></i> Visual Feed Grid Planner</h3>
+                    <div class="feed-grid">
+                        <div class="grid-item">
+                            <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=200&auto=format&fit=crop" alt="Feed 1">
+                            <div class="grid-overlay"><i class="fa-solid fa-heart"></i> 1.2k</div>
+                        </div>
+                        <div class="grid-item">
+                            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=200&auto=format&fit=crop" alt="Feed 2">
+                            <div class="grid-overlay"><i class="fa-solid fa-heart"></i> 940</div>
+                        </div>
+                        <div class="grid-item active-grid-item">
+                            <div class="current-item-overlay">Post Baru</div>
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=200&auto=format&fit=crop" alt="Feed 3">
+                            <div class="grid-overlay"><i class="fa-solid fa-heart"></i> -</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="studio-footer">
+            <p>&copy; 2026 AURA Studio. Built for AI Influencers. 100% Free Tools Framework.</p>
+            <p style="margin-top:6px; opacity:0.6; font-size:0.78rem;">
+                <a href="profile.html" target="_blank" style="color: var(--accent-primary, #a78bfa); text-decoration:none;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Profil Publik Kira
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Notification system -->
+    <div id="toast-container"></div>
+
+    <!-- JavaScript logic -->
+    <script src="app.js"></script>
+</body>
+</html>
