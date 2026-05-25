@@ -182,7 +182,7 @@ def generate_content():
         topic = req_data.get('topic', 'Aesthetic Workspace Setup')
         
         persona = load_persona()
-        api_key = os.environ.get("GEMINI_API_KEY")
+        api_key = os.environ.get("AIzaSyCqnv72xT62gUULJ1mEz-Mlq6_WYPJGl8A")
         
         if api_key:
             try:
